@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CARE & TAX SERVICES – Stone Mtn | Federal Refund Estimator</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <style>
+    :root {
+      --primary: #31c6b2;
+      --accent: #207b72;
+      --card-bg: #fff;
+      --shadow: 0 2px 16px rgba(49,198,178,0.07),0 1.5px 8px rgba(32,123,114,0.11);
+      --radius: 16px;
+    }
+    body {
+      margin: 0;
+      background: var(--primary);
+      font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+      color: #222;
+      min-height: 100vh;
+    }
+    header {
+      background: var(--primary);
+      padding: 2rem 1rem 1rem;
+      text-align: center;
+      color: var(--card-bg);
+      font-weight: 700;
+      font-size: 2rem;
+      letter-spacing: .04em;
+      border-bottom: 1px solid #e4f6f3;
+    }
+    .subheader {
+      text-align: center;
+      color: var(--card-bg);
+      font-size: 1.15rem;
+      margin-top: -1.2rem;
+      margin-bottom: 1.2rem;
+      font-weight: 500;
+      letter-spacing: .02em;
+    }
+    .progress-bar {
+      margin: 0 auto 1rem;
+      max-width: 500px;
+      height: 8px;
+      background: #e7f8f6;
+      border-radius: 8px;
+      overflow: hidden;
+      position: relative;
+    }
+    .progress-inner {
+      height: 100%;
+      background: var(--accent);
+      transition: width .3s;
+    }
+    .container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 1rem;
+    }
+    .main-layout {
+      display: flex;
+      width: 100%;
+      gap: 2rem;
+      justify-content: center;
+      align-items: flex-start;
+    }
+    @media (max-width: 900px) {
+      .main-layout { flex-direction: column; gap: 0;}
+    }
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1.5rem 1rem;
+      margin-bottom: 1.5rem;
+      width: 100%;
+      max-width: 480px;
+      min-width: 0;
+      box-sizing: border-box;
+      position: relative;
+    }
+    .card-title {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: .6rem;
+    }
+    .card-desc {
+      color: #555;
+      font-size: 1rem;
+      margin-bottom: 1rem;
+    }
+    .form-row {
+      margin-bottom: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: .3rem;
+    }
+    label {
+      font-weight: 500;
+      color: #185749;
+      margin-bottom: .2rem;
+      font-size: 1rem;
+    }
+    input[type="number"], input[type="text"], select {
+      padding: .55rem .9rem;
+      font-size: 1rem;
+      border-radius: 8px;
+      border: 1px solid #e3f6f2;
+      background: #f8fffe;
+      outline: none;
+      transition: border .2s;
+    }
+    input:focus, select:focus {
+      border: 1.5px solid var(--primary);
+      background: #e7f8f6;
+    }
+    .w2-list, .dep-list, .student-list {
+      display: flex;
+      flex-direction: column;
+      gap: .5rem;
+    }
+    .add-btn {
+      background: var(--primary);
+      color: var(--card-bg);
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      padding: .7rem 1.2rem;
+      margin: .5rem 0;
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: 0 1px 6px #31c6b222;
+      transition: background .2s;
+      display: inline-flex;
+      align-items: center;
+      gap: .5em;
+    }
+    .add-btn:hover, .accent-btn:hover {
+      background: var(--accent);
+    }
+    .accent-btn {
+      background: var(--accent);
+      color: var(--card-bg);
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      padding: .7rem 1.2rem;
+      margin: .5rem 0;
+      font-size: 1rem;
+      box-shadow: 0 1px 6px #31c6b222;
+      cursor: pointer;
+      transition: background .2s;
+      display: inline-block;
+    }
+    .checkbox-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: .8em .8em;
+      margin-bottom: 1rem;
+    }
+    /* New: nicer checkbox tiles */
+    .checkbox-grid label {
+      display: flex; align-items: center; gap: .5em;
+      padding: .6em .7em; border: 1px solid #e3f6f2; border-radius: 10px;
+      background: #f8fffe;
+    }
+    .checkbox-grid input[type="checkbox"]{ transform: scale(1.15); }
+
+    .summary-sidebar {
+      background: var(--card-bg);
+      box-shadow: var(--shadow);
+      border-radius: var(--radius);
+      padding: 1.2rem 1rem;
+      min-width: 260px;
+      max-width: 320px;
+      position: sticky;
+      top: 2rem;
+      font-size: 1rem;
+    }
+    @media (max-width: 900px) {
+      .summary-sidebar {
+        position: static;
+        min-width: 0;
+        max-width: none;
+        margin-bottom: 2rem;
+      }
+    }
+    .summary-toggle-btn {
+      display: none;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: .5rem 1rem;
+      margin-bottom: .5rem;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    @media (max-width: 700px) {
+      .summary-sidebar { display: none; }
+      .summary-toggle-btn { display: block; }
+      .mobile-summary {
+        background: var(--card-bg);
+        box-shadow: var(--shadow);
+        border-radius: var(--radius);
+        font-size: 1rem;
+        padding: 1.2rem 1rem;
+        margin-bottom: 1.5rem;
+        display: none;
+      }
+      .mobile-summary.show { display: block; }
+    }
+    .steps {
+      font-size: 1rem;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 1rem;
+      letter-spacing: .01em;
+    }
+    .fixed-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--card-bg);
+      box-shadow: 0 -2px 16px #31c6b222,0 -1.5px 8px #207b721c;
+      display: flex;
+      justify-content: center;
+      gap: 1.3em;
+      padding: .7rem 0 .7rem;
+      z-index: 90;
+    }
+    @media (min-width: 700px) {
+      .fixed-nav {position: static; box-shadow: none; padding: 0; gap: 1.3em;}
+    }
+    .back-btn, .next-btn {
+      background: var(--accent);
+      color: var(--card-bg);
+      border: none;
+      border-radius: 8px;
+      padding: .7rem 2rem;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 1px 6px #207b7222;
+      transition: background .2s;
+    }
+    .back-btn[disabled], .next-btn[disabled] { opacity: .5; cursor: not-allowed; }
+
+    .chart-bar { height: 24px; border-radius: 8px; background: #e7f8f6; position: relative; margin-bottom: 8px; overflow: hidden; margin-right: 1rem; }
+    .chart-fill { height: 100%; border-radius: 8px; background: var(--accent); position: absolute; left: 0; top: 0; transition: width .6s cubic-bezier(.42,0,.58,1); }
+    .chart-label { font-size: 1rem; color: #185749; font-weight: 500; margin-bottom: 2px; display: inline-block; width: 150px; }
+
+    .results-card { border: 2px solid var(--primary); background: #f8fffe; border-radius: var(--radius); box-shadow: var(--shadow); padding: 1.5rem 1.2rem; margin-bottom: 1.5rem; width: 100%; max-width: 520px; }
+    .results-summary { font-size: 1.1rem; color: #207b72; font-weight: 500; margin-bottom: .9rem; }
+    .forms-list { margin: 0; padding: 0 0 0 1.2em; font-size: 1rem; color: #333; }
+
+    .action-btns { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+    .pdf-btn, .startover-btn { background: var(--primary); color: var(--card-bg); border: none; border-radius: 8px; padding: .7rem 1.2rem; font-size: 1rem; font-weight: 600; cursor: pointer; transition: background .2s; }
+    .pdf-btn:hover, .startover-btn:hover { background: var(--accent); }
+
+    .disclaimer { background: #e7f8f6; color: #185749; border-radius: 8px; font-size: .97rem; padding: .6em 1em .6em; margin-bottom: 1em; box-shadow: 0 1px 6px #31c6b222; border-left: 6px solid var(--accent); font-weight: 500; }
+    .error-msg { color: #c22f4e; background: #fbe4ef; border-radius: 8px; padding: .5em 1em; margin-bottom: .7em; font-size: .98em; font-weight: 600; border-left: 5px solid #c22f4e; }
+
+    .hide { display: none !important; }
+    .stepper { margin-bottom: 1.2em; }
+    .stepper span { background: #e7f8f6; color: var(--accent); font-weight: 600; border-radius: 6px; padding: .16em .7em; margin: 0 .08em; font-size: .98em; border: 1px solid #d4f2ec; }
+  </style>
+</head>
+<body>
+  <header>
+    CARE & TAX SERVICES – Stone Mtn
+    <div class="subheader">Federal Refund Estimator</div>
+  </header>
+  <div class="progress-bar" id="progressBar"><div class="progress-inner" id="progressInner"></div></div>
+  <div class="container">
+    <div class="main-layout">
+      <div style="flex:1;">
+        <div id="steps"></div>
+      </div>
+      <button class="summary-toggle-btn" id="mobileSummaryBtn" onclick="toggleMobileSummary()">Show Summary</button>
+      <div class="mobile-summary" id="mobileSummary"></div>
+      <aside class="summary-sidebar" id="sidebar"></aside>
+    </div>
+    <nav class="fixed-nav" id="navBtns">
+      <button class="back-btn" id="backBtn" onclick="prevStep()">Back</button>
+      <button class="next-btn" id="nextBtn" onclick="nextStep()">Next</button>
+    </nav>
+  </div>
+  <script>
+    // --- CONFIG per Tax Year ---
+    const CONFIG = {
+      2024: {
+        brackets: [
+          {status: "Single", bracket: [[0,0.10],[11600,0.12],[47150,0.22],[100525,0.24],[191950,0.32],[243725,0.35],[609350,0.37]]},
+          {status: "MFJ", bracket: [[0,0.10],[23200,0.12],[94300,0.22],[201050,0.24],[383900,0.32],[487450,0.35],[731200,0.37]]},
+          {status: "MFS", bracket: [[0,0.10],[11600,0.12],[47150,0.22],[100525,0.24],[191950,0.32],[243725,0.35],[365600,0.37]]},
+          {status: "HOH", bracket: [[0,0.10],[16650,0.12],[63450,0.22],[101900,0.24],[183350,0.32],[228850,0.35],[609350,0.37]]},
+          {status: "QW", bracket: [[0,0.10],[23200,0.12],[94300,0.22],[201050,0.24],[383900,0.32],[487450,0.35],[609350,0.37]]},
+        ],
+        standardDeduction: {Single:14600, MFJ:29200, MFS:14600, HOH:21900, QW:29200},
+        ctcPhase: {Single:200000, MFJ:400000, HOH:200000, MFS:200000, QW:400000},
+        ctcMax: 2000,
+        actcMax: 1600,
+        aotc: {
+          maxPerStudent: 2500,
+          refundableMax: 1000,
+          magiPhaseOut: {Single:[80000,90000], MFJ:[160000,180000]},
+        },
+        eitc: {
+          invIncomeLimit: 11000,
+          table: [
+            {kids:0, max:632, income:{Single:[7700,9800,18600], MFJ:[12450,16310,25410]}},
+            {kids:1, max:4199, income:{Single:[11250,20760,43492], MFJ:[16460,26310,49622]}},
+            {kids:2, max:6938, income:{Single:[15850,49399,49399], MFJ:[21600,55629,55629]}},
+            {kids:3, max:7830, income:{Single:[15850,53499,53499], MFJ:[21600,59729,59729]}},
+          ]
+        },
+        ptc: { slcspRequired: true }
+      }
+    };
+    const CURRENT_YEAR = new Date().getFullYear();
+
+    // --- Utility ---
+    function formatNum(n) {
+      if (n === null || n === undefined || isNaN(n)) return '';
+      return Number(n).toLocaleString();
+    }
+    function parseNum(str) {
+      let v = (str+'').replace(/[^0-9.\-]/g,'');
+      return v ? Number(v) : 0;
+    }
+
+    // New: money input formatter w/ caret preservation
+    function attachMoneyFormatter(el, onNumericChange){
+      if(!el) return;
+      el.setAttribute('inputmode','numeric');
+      const setCaretAfterDigits = (target, digitCount)=>{
+        let seen = 0; let pos = 0; const v = target.value;
+        for(let i=0;i<v.length;i++){
+          if(/\d/.test(v[i])) seen++;
+          pos = i+1;
+          if(seen>=digitCount) break;
+        }
+        target.setSelectionRange(pos,pos);
+      };
+      el.addEventListener('input', ()=>{
+        const startDigits = (el.value.substring(0, el.selectionStart)||'').replace(/[^\d]/g,'').length;
+        const raw = el.value.replace(/[^\d\-]/g,'');
+        const num = raw ? Number(raw) : 0;
+        onNumericChange(num);
+        el.value = raw ? Number(raw).toLocaleString() : '';
+        setCaretAfterDigits(el, startDigits);
+      });
+      el.addEventListener('blur', ()=>{
+        const num = parseNum(el.value);
+        el.value = num ? num.toLocaleString() : '';
+      });
+    }
+
+    function storeState() { localStorage.setItem('taxEstimatorV4', JSON.stringify(state)); }
+    function loadState() {
+      try { const s = localStorage.getItem('taxEstimatorV4'); return s ? JSON.parse(s) : null; }
+      catch(e){return null;}
+    }
+    function clearState() { localStorage.removeItem('taxEstimatorV4'); location.reload(); }
+
+    // --- Global state ---
+    let state = loadState() || {
+      year: CURRENT_YEAR,
+      step: 0,
+      filingStatus: '',
+      age: '',
+      spouseAge: '',
+      w2s: [],
+      iraDeduction: '',
+      studentLoanInterest: '',
+      dependents: [],
+      ctcEligibleKids: [],
+      eitcEligibleKids: [],
+      creditsSelected: [],
+      ctcOverride: null,
+      aotcStudents: [],
+      eitcInvestmentIncome: '',
+      ptcAdvance: '',
+      ptcSlcsp: '',
+      ptcMAGI: '',
+      results: null,
+    };
+
+    // Steps definition
+    const FLOW = ['welcome','filing','income','dependents','credits'];
+    const CREDIT_BRANCHES = ['ctc','aotc','eitc','ptc'];
+
+    // --- Step rendering ---
+    function render() {
+      storeState();
+      renderProgress();
+      renderStepper();
+      let main = document.getElementById('steps');
+      main.innerHTML = '';
+      let step = getStep();
+      main.appendChild(step);
+      renderSummary();
+      renderMobileSummary();
+      renderNav();
+    }
+    function getStep() {
+      let s = state.step;
+      if (s === 0) return welcomeStep();
+      if (s === 1) return filingStep();
+      if (s === 2) return incomeStep();
+      if (s === 3) return dependentsStep();
+      if (s === 4) return creditsStep();
+      let branchOrder = orderCredits();
+      let creditIdx = s - 5;
+      if (creditIdx < branchOrder.length) {
+        switch(branchOrder[creditIdx]) {
+          case 'ctc': return ctcStep();
+          case 'aotc': return aotcStep();
+          case 'eitc': return eitcStep();
+          case 'ptc': return ptcStep();
+        }
+      }
+      return resultsStep();
+    }
+
+    // --- Progress bar, Stepper ---
+    function getTotalSteps() { return 5 + orderCredits().length + 1; }
+    function renderProgress() {
+      let pct = Math.round(100 * (state.step+1) / getTotalSteps());
+      document.getElementById('progressInner').style.width = pct+"%";
+    }
+    function renderStepper() {
+      // Remove prior stepper to avoid duplicates
+      const old = document.querySelector('.stepper');
+      if (old) old.remove();
+      let steps = document.createElement('div');
+      steps.className = 'stepper';
+      steps.innerHTML = `<span>Step ${state.step+1} of ${getTotalSteps()}</span>`;
+      document.getElementById('steps').parentElement.insertBefore(steps, document.getElementById('steps'));
+    }
+
+    // --- Welcome Step ---
+    function welcomeStep() {
+      let c = document.createElement('div');
+      c.className = 'card';
+      c.innerHTML = `
+        <div class="card-title">Welcome!</div>
+        <div class="card-desc">Estimate your federal tax refund for ${state.year}.<br>No personal info required. Get a quick, educational estimate.</div>
+        <div class="form-row">
+          <label for="yearSel">Tax Year</label>
+          <select id="yearSel">
+            ${Object.keys(CONFIG).map(y=>`<option value="${y}"${state.year==y?' selected':''}>${y}</option>`).join('')}
+          </select>
+        </div>
+        <div class="disclaimer">This tool provides an educational estimate only. Not official tax advice.</div>
+      `;
+      setTimeout(()=>{
+        document.getElementById('yearSel').onchange = e => { state.year = parseInt(e.target.value); render(); };
+      },1);
+      return c;
+    }
+
+    // --- Filing Step ---
+    function filingStep() {
+      let c = document.createElement('div');
+      c.className = 'card';
+      c.innerHTML = `
+        <div class="card-title">Filing Status &amp; Age</div>
+        <div class="form-row">
+          <label for="filingSel">Filing Status</label>
+          <select id="filingSel">
+            <option value="">Select...</option>
+            <option value="Single">Single</option>
+            <option value="MFJ">Married Filing Jointly</option>
+            <option value="MFS">Married Filing Separately</option>
+            <option value="HOH">Head of Household</option>
+            <option value="QW">Qualifying Widow(er)</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label for="ageInput">Taxpayer Age</label>
+          <input id="ageInput" type="number" min="15" max="90" value="${state.age||''}">
+        </div>
+        <div class="form-row" id="spouseRow" style="display:${state.filingStatus==='MFJ'?'block':'none'}">
+          <label for="spouseAgeInput">Spouse Age</label>
+          <input id="spouseAgeInput" type="number" min="15" max="90" value="${state.spouseAge||''}">
+        </div>
+      `;
+      setTimeout(()=>{
+        let fs=document.getElementById('filingSel');
+        fs.value=state.filingStatus||'';
+        fs.onchange=e=>{ state.filingStatus=e.target.value; render(); };
+        let ai=document.getElementById('ageInput');
+        ai.value=state.age||'';
+        ai.oninput=e=>{ state.age=parseNum(e.target.value); storeState(); };
+        let sr=document.getElementById('spouseRow');
+        sr.style.display=(state.filingStatus==='MFJ')?'block':'none';
+        if(state.filingStatus==='MFJ'){
+          let sai=document.getElementById('spouseAgeInput');
+          sai.value=state.spouseAge||'';
+          sai.oninput=e=>{ state.spouseAge=parseNum(e.target.value); storeState(); };
+        }
+      },1);
+      return c;
+    }
+
+    // --- Income Step ---
+    function incomeStep() {
+      let c = document.createElement('div');
+      c.className = 'card';
+      c.innerHTML = `
+        <div class="card-title">Income – W-2 Entry</div>
+        <div class="w2-list" id="w2List"></div>
+        <button class="add-btn" id="addW2Btn">➕ Add Another W-2</button>
+        <div class="form-row">
+          <label for="iraDed">IRA Deduction <span style="color:#888;">(optional)</span></label>
+          <input id="iraDed" type="text" inputmode="numeric" value="${formatNum(state.iraDeduction)||''}" placeholder="0">
+        </div>
+        <div class="form-row">
+          <label for="stuLoan">Student Loan Interest <span style="color:#888;">(optional)</span></label>
+          <input id="stuLoan" type="text" inputmode="numeric" value="${formatNum(state.studentLoanInterest)||''}" placeholder="0">
+        </div>
+      `;
+      setTimeout(()=>{
+        renderW2List();
+        document.getElementById('addW2Btn').onclick=()=>{ state.w2s.push({employer:'',wages:'',withholding:''}); render(); };
+        attachMoneyFormatter(document.getElementById('iraDed'), (num)=>{ state.iraDeduction=num; renderSummary(); storeState(); });
+        attachMoneyFormatter(document.getElementById('stuLoan'), (num)=>{ state.studentLoanInterest=num; renderSummary(); storeState(); });
+      },1);
+      return c;
+    }
+    function renderW2List() {
+      let w2List = document.getElementById('w2List');
+      w2List.innerHTML = '';
+      if(!state.w2s.length) state.w2s = [{employer:'',wages:'',withholding:''}];
+      state.w2s.forEach((w2,idx)=>{
+        let row = document.createElement('div');
+        row.className = 'form-row';
+        row.innerHTML = `
+          <label>Employer</label>
+          <input type="text" value="${w2.employer||''}" id="emp${idx}">
+          <label>Wages</label>
+          <input type="text" inputmode="numeric" value="${formatNum(w2.wages)||''}" id="wag${idx}" placeholder="0">
+          <label>Federal Withholding</label>
+          <input type="text" inputmode="numeric" value="${formatNum(w2.withholding)||''}" id="wh${idx}" placeholder="0">
+          ${idx>0?'<button class="accent-btn" id="delW2'+idx+'">Remove</button>':''}
+        `;
+        w2List.appendChild(row);
+        setTimeout(()=>{
+          document.getElementById('emp'+idx).oninput = e => { w2.employer = e.target.value; storeState(); };
+          attachMoneyFormatter(document.getElementById('wag'+idx), (num)=>{ w2.wages = num; renderSummary(); storeState(); });
+          attachMoneyFormatter(document.getElementById('wh'+idx),  (num)=>{ w2.withholding = num; renderSummary(); storeState(); });
+          if(idx>0){ document.getElementById('delW2'+idx).onclick = () => { state.w2s.splice(idx,1); render(); }; }
+        },1);
+      });
+    }
+
+    // --- Dependents Step ---
+    function dependentsStep() {
+      let c = document.createElement('div');
+      c.className = 'card';
+      c.innerHTML = `
+        <div class="card-title">Dependents</div>
+        <div class="dep-list" id="depList"></div>
+        <button class="add-btn" id="addDepBtn">➕ Add Child</button>
+      `;
+      setTimeout(()=>{
+        renderDepList();
+        document.getElementById('addDepBtn').onclick=()=>{ state.dependents.push({age:'',student:null}); render(); };
+      },1);
+      return c;
+    }
+    function renderDepList() {
+      let depList = document.getElementById('depList');
+      depList.innerHTML = '';
+      state.ctcEligibleKids = [];
+      state.eitcEligibleKids = [];
+      state.dependents.forEach((dep,idx)=>{
+        let row = document.createElement('div');
+        row.className = 'form-row';
+        row.innerHTML = `
+          <label>Child Age</label>
+          <input type="number" min="0" max="30" value="${dep.age||''}" id="depAge${idx}">
+          ${dep.age>=19 && dep.age<=24?`
+            <label>Full-time Student?</label>
+            <select id="depStu${idx}">
+              <option value="">Select...</option>
+              <option value="Yes"${dep.student==='Yes'?' selected':''}>Yes</option>
+              <option value="No"${dep.student==='No'?' selected':''}>No</option>
+            </select>
+          `:''}
+          <button class="accent-btn" id="delDep${idx}">Remove</button>
+        `;
+        depList.appendChild(row);
+        setTimeout(()=>{
+          document.getElementById('depAge'+idx).oninput = e => { dep.age = parseNum(e.target.value); storeState(); renderDepList(); };
+          if(dep.age>=19 && dep.age<=24){
+            document.getElementById('depStu'+idx).onchange = e => { dep.student = e.target.value; storeState(); };
+          }
+          document.getElementById('delDep'+idx).onclick = () => { state.dependents.splice(idx,1); renderDepList(); };
+        },1);
+        // Eligibility
+        if(dep.age<17) state.ctcEligibleKids.push(idx);
+        if(dep.age<19 || (dep.age>=19 && dep.age<=24 && dep.student==='Yes')) state.eitcEligibleKids.push(idx);
+      });
+      storeState();
+    }
+
+    // --- Credits Step ---
+    function creditsStep() {
+      let c = document.createElement('div');
+      c.className = 'card';
+      c.innerHTML = `
+        <div class="card-title">Choose Credits</div>
+        <div class="checkbox-grid">
+          <label><input type="checkbox" id="ctcCheck"> Child Tax Credit (CTC)</label>
+          <label><input type="checkbox" id="aotcCheck"> American Opportunity Credit (AOTC)</label>
+          <label><input type="checkbox" id="eitcCheck"> Earned Income Credit (EITC)</label>
+          <label><input type="checkbox" id="ptcCheck"> Premium Tax Credit (PTC)</label>
+        </div>
+      `;
+      setTimeout(()=>{
+        let cs = state.creditsSelected||[];
+        document.getElementById('ctcCheck').checked = cs.includes('ctc');
+        document.getElementById('aotcCheck').checked = cs.includes('aotc');
+        document.getElementById('eitcCheck').checked = cs.includes('eitc');
+        document.getElementById('ptcCheck').checked = cs.includes('ptc');
+        document.getElementById('ctcCheck').onchange = e => toggleCredit('ctc',e.target.checked);
+        document.getElementById('aotcCheck').onchange = e => toggleCredit('aotc',e.target.checked);
+        document.getElementById('eitcCheck').onchange = e => toggleCredit('eitc',e.target.checked);
+        document.getElementById('ptcCheck').onchange = e => toggleCredit('ptc',e.target.checked);
+      },1);
+      return c;
+    }
+    function toggleCredit(credit,checked) {
+      let cs = state.creditsSelected||[];
+      if(checked) { if(!cs.includes(credit)) cs.push(credit); }
+      else { cs = cs.filter(c=>c!==credit); }
+      state.creditsSelected = cs;
+      storeState();
+      render();
+    }
+
+    // --- Credit Step Branches ---
+    function orderCredits() {
+      let arr = [];
+      let cs = state.creditsSelected||[];
+      if(cs.includes('ctc')) arr.push('ctc');
+      if(cs.includes('aotc')) arr.push('aotc');
+      if(cs.includes('eitc')) arr.push('eitc');
+      if(cs.includes('ptc')) arr.push('ptc');
+      return arr;
+    }
+
+    function ctcStep() {
+      let c = document.createElement('div');
+      c.className = 'card';
+      let kids = state.ctcEligibleKids.map(idx=>state.dependents[idx]);
+      c.innerHTML = `
+        <div class="card-title">Child Tax Credit (CTC)</div>
+        <div class="form-row">
+          <label>Eligible children &lt;17</label>
+          <input type="number" min="0" max="10" id="ctcKids" value="${kids.length}">
+        </div>
+        <div class="form-row">
+          <label>MAGI (auto from AGI)</label>
+          <input type="text" readonly value="${formatNum(calcAGI())}">
+        </div>
+        <div class="card-desc" style="margin-top:.7em;">Nonrefundable CTC applied to tax. Refundable ACTC portion if income/limits allow. MFJ phase-out applies.</div>
+      `;
+      setTimeout(()=>{
+        document.getElementById('ctcKids').oninput = e => { state.ctcOverride = parseNum(e.target.value); storeState(); };
+      },1);
+      return c;
+    }
+
+    function aotcStep() {
+      let c = document.createElement('div');
+      c.className = 'card';
+      if(!state.aotcStudents || !state.aotcStudents.length) state.aotcStudents=[{tuition:'',yearsClaimed:'',halfTime:null,felony:null}];
+      c.innerHTML = `
+        <div class="card-title">AOTC (American Opportunity Credit)</div>
+        <div class="student-list" id="studentList"></div>
+        <button class="add-btn" id="addStudentBtn">➕ Add Student</button>
+        <div class="form-row">
+          <label>MAGI (auto from AGI)</label>
+          <input type="text" readonly value="${formatNum(calcAGI())}">
+        </div>
+        <div class="card-desc" style="margin-top:.7em;">$2,500 max per student: 100% of first $2,000 tuition + 25% of next $2,000. Refundable: 40% (max $1,000). 4-year limit, half-time, felony rules. MAGI phase-out applies.</div>
+      `;
+      setTimeout(()=>{
+        renderStudentList();
+        document.getElementById('addStudentBtn').onclick=()=>{ state.aotcStudents.push({tuition:'',yearsClaimed:'',halfTime:null,felony:null}); render(); };
+      },1);
+      return c;
+    }
+    function renderStudentList() {
+      let list = document.getElementById('studentList');
+      list.innerHTML = '';
+      state.aotcStudents.forEach((stu,idx)=>{
+        let row = document.createElement('div');
+        row.className = 'form-row';
+        row.innerHTML = `
+          <label>Qualified Tuition/Fees</label>
+          <input type="text" inputmode="numeric" value="${formatNum(stu.tuition)||''}" id="stuTuition${idx}" placeholder="0">
+          <label>Years AOTC Already Claimed</label>
+          <select id="stuYears${idx}">
+            ${[0,1,2,3].map(y=>`<option value="${y}"${stu.yearsClaimed==y?' selected':''}>${y}</option>`).join('')}
+          </select>
+          <label>Half-time?</label>
+          <select id="stuHalf${idx}">
+            <option value="">Select...</option>
+            <option value="Yes"${stu.halfTime==='Yes'?' selected':''}>Yes</option>
+            <option value="No"${stu.halfTime==='No'?' selected':''}>No</option>
+          </select>
+          <label>Felony Drug Conviction?</label>
+          <select id="stuFelony${idx}">
+            <option value="">Select...</option>
+            <option value="Yes"${stu.felony==='Yes'?' selected':''}>Yes</option>
+            <option value="No"${stu.felony==='No'?' selected':''}>No</option>
+          </select>
+          <button class="accent-btn" id="delStu${idx}">Remove</button>
+        `;
+        list.appendChild(row);
+        setTimeout(()=>{
+          attachMoneyFormatter(document.getElementById('stuTuition'+idx), (num)=>{ stu.tuition = num; storeState(); });
+          document.getElementById('stuYears'+idx).onchange = e => { stu.yearsClaimed = parseNum(e.target.value); storeState(); };
+          document.getElementById('stuHalf'+idx).onchange = e => { stu.halfTime = e.target.value; storeState(); };
+          document.getElementById('stuFelony'+idx).onchange = e => { stu.felony = e.target.value; storeState(); };
+          document.getElementById('delStu'+idx).onclick = () => { state.aotcStudents.splice(idx,1); renderStudentList(); };
+        },1);
+      });
+      storeState();
+    }
+
+    function eitcStep() {
+      let c = document.createElement('div');
+      c.className = 'card';
+      let qualKids = state.eitcEligibleKids.length;
+      c.innerHTML = `
+        <div class="card-title">Earned Income Credit (EITC)</div>
+        <div class="form-row">
+          <label>Qualifying Children (auto)</label>
+          <input type="text" value="${qualKids}" readonly>
+          <div class="card-desc">Detected from Dependents. Edit ages/students there if needed.</div>
+        </div>
+        <div class="form-row">
+          <label>Investment Income</label>
+          <input type="text" id="eitcInv" inputmode="numeric" value="${formatNum(state.eitcInvestmentIncome)||''}" placeholder="0">
+        </div>
+        <div class="card-desc" style="margin-top:.7em;">IRS EITC tables (0–3+ kids) and investment income limit enforced.</div>
+      `;
+      setTimeout(()=>{
+        attachMoneyFormatter(document.getElementById('eitcInv'), (num)=>{ state.eitcInvestmentIncome = num; storeState(); });
+      },1);
+      return c;
+    }
+
+    function ptcStep() {
+      let c = document.createElement('div');
+      c.className = 'card';
+      let hhSize = 1 + (state.filingStatus==='MFJ'?1:0) + state.dependents.length;
+      c.innerHTML = `
+        <div class="card-title">Premium Tax Credit (PTC)</div>
+        <div class="form-row">
+          <label>Household Size</label>
+          <input type="number" min="1" max="10" value="${hhSize}" readonly>
+        </div>
+        <div class="form-row">
+          <label>Advance PTC Received (Form 1095-A, Column C)</label>
+          <input type="text" id="ptcAdv" inputmode="numeric" value="${formatNum(state.ptcAdvance)||''}" placeholder="0">
+        </div>
+        <div class="form-row">
+          <label>SLCSP Total <span style="color:#888;">(optional)</span></label>
+          <input type="text" id="ptcSlcsp" inputmode="numeric" value="${formatNum(state.ptcSlcsp)||''}" placeholder="0">
+        </div>
+        <div class="form-row">
+          <label>Household MAGI <span style="color:#888;">(optional)</span></label>
+          <input type="text" id="ptcMAGI" inputmode="numeric" value="${formatNum(state.ptcMAGI)||''}" placeholder="${formatNum(calcAGI())}">
+        </div>
+        <div class="card-desc" style="margin-top:.7em;">If SLCSP & MAGI given → rough PTC calculation. Else, message returned: "PTC estimate not available without SLCSP/MAGI. Form 8962 required."</div>
+      `;
+      setTimeout(()=>{
+        attachMoneyFormatter(document.getElementById('ptcAdv'),  (num)=>{ state.ptcAdvance = num; storeState(); });
+        attachMoneyFormatter(document.getElementById('ptcSlcsp'),(num)=>{ state.ptcSlcsp = num; storeState(); });
+        attachMoneyFormatter(document.getElementById('ptcMAGI'), (num)=>{ state.ptcMAGI = num; storeState(); });
+      },1);
+      return c;
+    }
+
+    // --- Results Step ---
+    function resultsStep() {
+      calcResults();
+      let r = state.results;
+      let c = document.createElement('div');
+      c.className = 'results-card';
+      c.innerHTML = `
+        <div class="results-summary">Summary</div>
+        <div><b>Status:</b> ${state.filingStatus} | Age: ${state.age}${state.filingStatus==='MFJ'?`, Spouse: ${state.spouseAge}`:''}</div>
+        <div><b>W-2 Total Wages:</b> $${formatNum(r.wages)} &nbsp; <b>Withholding:</b> $${formatNum(r.withholding)}</div>
+        <div><b>AGI:</b> $${formatNum(r.agi)} | <b>Std Deduction:</b> $${formatNum(r.stdDeduction)}</div>
+        <div><b>Taxable Income:</b> $${formatNum(r.taxableIncome)}</div>
+        <div><b>Tax Before Credits:</b> $${formatNum(r.taxBeforeCredits)}</div>
+        <div><b>Credits:</b>
+          <ul>
+            <li>CTC: $${formatNum(r.ctcNonrefundable)} nonref / $${formatNum(r.ctcRefundable)} refundable</li>
+            <li>AOTC: $${formatNum(r.aotcNonrefundable)} nonref / $${formatNum(r.aotcRefundable)} refundable</li>
+            <li>EITC: $${formatNum(r.eitc)}</li>
+            <li>PTC: $${formatNum(r.ptc)}</li>
+          </ul>
+        </div>
+        <div><b>Final Refund / Balance Due:</b> <span style="color:${r.finalRefund>=0?'#207b72':'#c22f4e'};font-weight:700;">$${formatNum(r.finalRefund)}</span></div>
+        <div style="margin-top:1.3em;">
+          <div class="chart-label">Tax Liability</div>
+          <div class="chart-bar"><div class="chart-fill" style="width:${r.taxBarPct}%;"></div></div>
+          <div class="chart-label">Nonrefundable Credits</div>
+          <div class="chart-bar"><div class="chart-fill" style="width:${r.nonrefBarPct}%;background:#31c6b2"></div></div>
+          <div class="chart-label">Refundable Credits</div>
+          <div class="chart-bar"><div class="chart-fill" style="width:${r.refundBarPct}%;background:#43e6c9"></div></div>
+          <div class="chart-label">Withholding</div>
+          <div class="chart-bar"><div class="chart-fill" style="width:${r.whBarPct}%;background:#207b72"></div></div>
+          <div class="chart-label">Final Refund/Owed</div>
+          <div class="chart-bar"><div class="chart-fill" style="width:${r.finalBarPct}%;background:${r.finalRefund>=0?'#31c6b2':'#c22f4e'}"></div></div>
+        </div>
+        <div style="margin-top:1.2em;"><b>Forms Checklist:</b>
+          <ul class="forms-list">${buildFormsChecklist(state).map(f=>`<li>${f}</li>`).join('')}</ul>
+        </div>
+        <div class="action-btns">
+          <button class="pdf-btn" onclick="downloadPDF()">Download Summary (TXT)</button>
+          <button class="pdf-btn" onclick="downloadChecklist()">Download Forms Checklist (TXT)</button>
+          <button class="startover-btn" onclick="clearState()">Start Over</button>
+        </div>
+      `;
+      return c;
+    }
+
+    // --- Navigation ---
+    function renderNav() {
+      let backBtn = document.getElementById('backBtn');
+      let nextBtn = document.getElementById('nextBtn');
+      backBtn.disabled = state.step === 0;
+      nextBtn.disabled = state.step >= getTotalSteps()-1;
+      backBtn.style.display = 'inline-block';
+      nextBtn.style.display = 'inline-block';
+    }
+    function nextStep() {
+      if(state.step < getTotalSteps()-1){ state.step++; render(); }
+    }
+    function prevStep() {
+      if(state.step > 0){ state.step--; render(); }
+    }
+
+    // --- Summary Sidebar ---
+    function renderSummary() {
+      let r = calcResults();
+      let sidebar = document.getElementById('sidebar');
+      sidebar.innerHTML = `
+        <div style="font-weight:600;color:var(--accent);margin-bottom:.7em;">Running Totals</div>
+        <div><b>AGI:</b> $${formatNum(r.agi)}</div>
+        <div><b>Std Deduction:</b> $${formatNum(r.stdDeduction)}</div>
+        <div><b>Taxable Income:</b> $${formatNum(r.taxableIncome)}</div>
+        <div><b>Tax:</b> $${formatNum(r.taxBeforeCredits)}</div>
+        <div><b>Withholding:</b> $${formatNum(r.withholding)}</div>
+        <hr>
+        <div><b>Refund/Balance:</b> <span style="color:${r.finalRefund>=0?'#207b72':'#c22f4e'};font-weight:700;">$${formatNum(r.finalRefund)}</span></div>
+      `;
+    }
+    function renderMobileSummary() {
+      let r = calcResults();
+      let ms = document.getElementById('mobileSummary');
+      ms.innerHTML = `
+        <div style="font-weight:600;color:var(--accent);margin-bottom:.7em;">Summary</div>
+        <div><b>AGI:</b> $${formatNum(r.agi)}</div>
+        <div><b>Std Deduction:</b> $${formatNum(r.stdDeduction)}</div>
+        <div><b>Taxable Income:</b> $${formatNum(r.taxableIncome)}</div>
+        <div><b>Tax:</b> $${formatNum(r.taxBeforeCredits)}</div>
+        <div><b>Withholding:</b> $${formatNum(r.withholding)}</div>
+        <hr>
+        <div><b>Refund/Balance:</b> <span style="color:${r.finalRefund>=0?'#207b72':'#c22f4e'};font-weight:700;">$${formatNum(r.finalRefund)}</span></div>
+      `;
+    }
+    function toggleMobileSummary() {
+      let ms = document.getElementById('mobileSummary');
+      ms.classList.toggle('show');
+      document.getElementById('mobileSummaryBtn').innerText = ms.classList.contains('show') ? 'Hide Summary' : 'Show Summary';
+    }
+
+    // --- Core Calculations ---
+    function calcAGI() {
+      let w2Wages = state.w2s.map(w=>parseNum(w.wages)).reduce((a,b)=>a+b,0);
+      let ira = parseNum(state.iraDeduction||'');
+      let loan = parseNum(state.studentLoanInterest||'');
+      return Math.max(0, w2Wages - ira - loan);
+    }
+    function calcStandardDeduction() {
+      let y = CONFIG[state.year]||CONFIG[CURRENT_YEAR];
+      return y.standardDeduction[state.filingStatus]||0;
+    }
+    function calcTax() {
+      let y = CONFIG[state.year]||CONFIG[CURRENT_YEAR];
+      let taxable = Math.max(0,calcAGI()-calcStandardDeduction());
+      let bracket = y.brackets.find(b=>b.status===state.filingStatus)?.bracket;
+      let tax = 0;
+      if(!bracket) return 0;
+      for(let i=bracket.length-1;i>=0;i--){
+        if(taxable>=bracket[i][0]){
+          tax += (taxable-bracket[i][0]) * bracket[i][1];
+          taxable = bracket[i][0];
+        }
+      }
+      return Math.round(tax);
+    }
+    function calcCTC() {
+      let y = CONFIG[state.year]||CONFIG[CURRENT_YEAR];
+      let magi = calcAGI();
+      let phaseStart = y.ctcPhase[state.filingStatus]||y.ctcPhase['Single'];
+      let kids = state.ctcOverride!==null?state.ctcOverride:state.ctcEligibleKids.length;
+      let ctcMax = y.ctcMax;
+      let actcMax = y.actcMax;
+      let totalCredit = Math.min(kids*ctcMax, kids*ctcMax);
+      let phase = magi > phaseStart ? Math.floor(((magi-phaseStart)/1000))*50*kids : 0;
+      totalCredit = Math.max(0,totalCredit - phase);
+      let tax = calcTax();
+      let nonref = Math.min(tax,totalCredit);
+      let refundable = Math.min(totalCredit-nonref, actcMax*kids);
+      return {nonrefundable:nonref, refundable:refundable};
+    }
+    function calcAOTC() {
+      let y = CONFIG[state.year]||CONFIG[CURRENT_YEAR];
+      let magi = calcAGI();
+      let fs = state.filingStatus;
+      let phase = y.aotc.magiPhaseOut[fs==='MFJ'?'MFJ':'Single'];
+      let students = state.aotcStudents || [];
+      let nonref=0,refundable=0;
+      students.forEach(stu=>{
+        if(!stu.tuition||stu.yearsClaimed>=4||stu.halfTime!=='Yes'||stu.felony==='Yes') return;
+        let tuition = Math.min(stu.tuition,4000);
+        let base = Math.min(tuition,2000);
+        let next = tuition>2000?tuition-2000:0;
+        let credit = base + 0.25*Math.min(next,2000);
+        let maxCred = y.aotc.maxPerStudent;
+        credit = Math.min(credit,maxCred);
+        if(magi>=phase[0] && magi<=phase[1]) {
+          let pct = 1-(magi-phase[0])/(phase[1]-phase[0]);
+          credit*=pct;
+        } else if(magi>phase[1]) credit=0;
+        nonref+=0.6*credit;
+        refundable+=Math.min(0.4*credit,y.aotc.refundableMax);
+      });
+      return {nonrefundable:Math.round(nonref), refundable:Math.round(refundable)};
+    }
+    function calcEITC() {
+      let y = CONFIG[state.year]||CONFIG[CURRENT_YEAR];
+      let invIncome = parseNum(state.eitcInvestmentIncome||'');
+      if(invIncome > y.eitc.invIncomeLimit) return 0;
+      let fs = state.filingStatus;
+      let kids = Math.min(state.eitcEligibleKids.length,3);
+      let w2Wages = state.w2s.map(w=>parseNum(w.wages)).reduce((a,b)=>a+b,0);
+      let table = y.eitc.table.find(t=>t.kids===kids)||y.eitc.table[0];
+      let income = w2Wages; // simplified
+      let limits = table.income[fs==='MFJ'?'MFJ':'Single'];
+      if(income<limits[0]) return 0;
+      if(income>limits[2]) return 0;
+      let maxCredit = table.max;
+      if(income<=limits[1]) return maxCredit;
+      let pct = 1-(income-limits[1])/(limits[2]-limits[1]);
+      return Math.round(maxCredit*pct);
+       function calcPTC() {
+      if(!state.ptcSlcsp || !state.ptcMAGI) return 0;
+      let slcsp = parseNum(state.ptcSlcsp || '');
+      let magi  = parseNum(state.ptcMAGI  || calcAGI());
+      // Simple estimator: monthly expected contribution ~ 8.6% of MAGI / 12
+      let ptc = Math.max(0, slcsp - 0.086 * magi / 12);
+      return Math.round(ptc);
+    }
+
+    function calcResults() {
+      let wages       = state.w2s.map(w=>parseNum(w.wages)).reduce((a,b)=>a+b,0);
+      let withholding = state.w2s.map(w=>parseNum(w.withholding)).reduce((a,b)=>a+b,0);
+      let agi         = calcAGI();
+      let stdDeduction= calcStandardDeduction();
+      let taxable     = Math.max(0, agi - stdDeduction);
+      let tax         = calcTax();
+
+      let ctc  = state.creditsSelected.includes('ctc')  ? calcCTC()  : {nonrefundable:0,refundable:0};
+      let aotc = state.creditsSelected.includes('aotc') ? calcAOTC() : {nonrefundable:0,refundable:0};
+      let eitc = state.creditsSelected.includes('eitc') ? calcEITC() : 0;
+      let ptc  = state.creditsSelected.includes('ptc')  ? calcPTC()  : 0;
+
+      let nonref     = ctc.nonrefundable + aotc.nonrefundable;
+      let refundable = ctc.refundable    + aotc.refundable + eitc + ptc;
+      let afterNonref= Math.max(0, tax - nonref);
+      let finalRefund= withholding + refundable - afterNonref;
+
+      // safe scaling for the mini bars
+      let maxBar = Math.max(tax, nonref, refundable, withholding, Math.abs(finalRefund), 1);
+
+      let results = {
+        wages, withholding, agi, stdDeduction, taxableIncome: taxable,
+        taxBeforeCredits: tax,
+        ctcNonrefundable: ctc.nonrefundable, ctcRefundable: ctc.refundable,
+        aotcNonrefundable: aotc.nonrefundable, aotcRefundable: aotc.refundable,
+        eitc, ptc, nonref, refundable, finalRefund,
+        taxBarPct:     Math.round(100 * (tax/maxBar)),
+        nonrefBarPct:  Math.round(100 * (nonref/maxBar)),
+        refundBarPct:  Math.round(100 * (refundable/maxBar)),
+        whBarPct:      Math.round(100 * (withholding/maxBar)),
+        finalBarPct:   Math.round(100 * (Math.abs(finalRefund)/maxBar)),
+      };
+      state.results = results;
+      return results;
+    }
+
+    // --- Forms Checklist ---
+    function buildFormsChecklist(state) {
+      let checklist = ['Form 1040'];
+      if (parseNum(state.iraDeduction) || parseNum(state.studentLoanInterest)) checklist.push('Sch. 1');
+
+      // AOTC: if any amount exists, include 8863; if nonrefundable exists, also include Sch. 3
+      const a = state.creditsSelected.includes('aotc') ? calcAOTC() : {nonrefundable:0, refundable:0};
+      if (state.creditsSelected.includes('aotc') && (a.nonrefundable>0 || a.refundable>0)) {
+        checklist.push('Form 8863');
+        if (a.nonrefundable > 0) checklist.push('Sch. 3');
+      }
+
+      // CTC/ACTC → Schedule 8812 whenever selected and something is computed (or likely)
+      if (state.creditsSelected.includes('ctc')) {
+        const c = calcCTC();
+        if (c.nonrefundable > 0 || c.refundable > 0) checklist.push('Sch. 8812');
+      }
+
+      // EITC
+      if (state.creditsSelected.includes('eitc')) {
+        if (state.eitcEligibleKids.length > 0) checklist.push('Sch. EIC');
+        else checklist.push('EITC worksheet');
+      }
+
+      // PTC: always include 8962 if selected (even if estimate is 0)
+      if (state.creditsSelected.includes('ptc')) checklist.push('Form 8962');
+
+      return checklist;
+    }
+
+    // --- Download buttons ---
+    function downloadPDF() {
+      let r = state.results || calcResults();
+      let text =
+        `Federal Refund Estimate\n\n` +
+        `Status: ${state.filingStatus}\n` +
+        `Ages: ${state.age}${state.filingStatus==='MFJ' ? ', Spouse: '+state.spouseAge : ''}\n\n` +
+        `W-2 Wages: $${formatNum(r.wages)}\n` +
+        `Withholding: $${formatNum(r.withholding)}\n\n` +
+        `AGI: $${formatNum(r.agi)}\n` +
+        `Std Deduction: $${formatNum(r.stdDeduction)}\n` +
+        `Taxable Income: $${formatNum(r.taxableIncome)}\n` +
+        `Tax Before Credits: $${formatNum(r.taxBeforeCredits)}\n` +
+        `Credits:\n` +
+        `  - CTC: $${formatNum(r.ctcNonrefundable)} nonref / $${formatNum(r.ctcRefundable)} refundable\n` +
+        `  - AOTC: $${formatNum(r.aotcNonrefundable)} nonref / $${formatNum(r.aotcRefundable)} refundable\n` +
+        `  - EITC: $${formatNum(r.eitc)}\n` +
+        `  - PTC: $${formatNum(r.ptc)}\n\n` +
+        `Final Refund/Balance Due: $${formatNum(r.finalRefund)}\n\n` +
+        `Forms Checklist:\n` +
+        buildFormsChecklist(state).map(f => `- ${f}`).join('\n');
+
+      const blob = new Blob([text], { type: 'text/plain' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'Tax_Estimate_Summary.txt';
+      a.click();
+    }
+
+    function downloadChecklist() {
+      let text =
+        `Federal Tax Forms Checklist\n\n` +
+        buildFormsChecklist(state).map(f => `- ${f}`).join('\n');
+
+      const blob = new Blob([text], { type: 'text/plain' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'Forms_Checklist.txt';
+      a.click();
+    }
+
+      // --- Initial Render ---
+    render();
+  </script>
+</body>
+</html>
